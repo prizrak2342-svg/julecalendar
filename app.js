@@ -6,6 +6,7 @@ const app = express();
 const sessionMiddleware = require("./config/session");
 const { loadUser } = require("./middleware/auth");
 const authRoutes = require("./routes/auth");
+const calendarRoutes = require("./routes/calendar");
 
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
@@ -17,13 +18,10 @@ app.use(sessionMiddleware); // Sessions are stored in MongoDB (collection "sessi
 app.use(loadUser); // req.user and currentUser for the views
 
 app.use(authRoutes); // /register, /login, /logout
+app.use(calendarRoutes); // /calendar, /calendar/:day, answers
 
 app.get("/", (req,res) => {
     res.render("index", { title: "Hjem", activePage: "home" });
-});
-
-app.get("/calendar", (req, res) => {
-    res.render("calendar", { title: "Julekalender", activePage: "calendar" });
 });
 
 app.get("/about", (req, res) => {

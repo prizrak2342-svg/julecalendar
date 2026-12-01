@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="nb">
+<%- include('partials/head') %>
+<body>
+    <%- include('partials/header') %>
+    <main id="main-content" class="calendar-main" tabindex="-1">
+        <div class="door-page container">
+            <h1><span aria-hidden="true">🔒</span> Luke <%= door.day %> er ikke åpen ennå</h1>
+            <p>Luken åpner <%= opensOn %>. Ikke kikk! 🎄</p>
+            <a class="hero-link" href="/calendar">Tilbake til kalenderen</a>
+        </div>
+    </main>
+    <%- include('partials/footer') %>
+</body>
+</html>

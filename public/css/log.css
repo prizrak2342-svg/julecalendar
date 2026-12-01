@@ -84,3 +84,13 @@
     color: #174d35;
     font-weight: 700;
 }
+
+/* Green "saved" message */
+.form-success {
+    padding: 12px;
+    border-left: 4px solid #174d35;
+    border-radius: 6px;
+    background-color: #e8f1eb;
+    color: #174d35;
+    font-weight: 600;
+}

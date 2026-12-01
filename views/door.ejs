@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="nb">
+<%- include('partials/head') %>
+<body>
+    <%- include('partials/header') %>
+    <main id="main-content" class="calendar-main" tabindex="-1">
+        <article class="door-page container" aria-labelledby="door-title">
+            <p><a class="back-link" href="/calendar">← Tilbake til kalenderen</a></p>
+
+            <h1 id="door-title">Luke <%= door.day %>: <%= door.title %></h1>
+
+            <% if (door.text) { %>
+                <p class="door-text"><%= door.text %></p>
+            <% } %>
+
+            <%# Pictures and videos from the teachers %>
+            <% for (const item of door.media) { %>
+                <% if (item.type === 'image') { %>
+                    <img class="door-media" src="<%= item.url %>" alt="<%= item.alt || '' %>">
+                <% } else if (item.url.startsWith('https://www.youtube.com/embed/')) { %>
+                    <iframe class="door-media door-video" src="<%= item.url %>" title="<%= item.alt || 'Video' %>" allowfullscreen></iframe>
+                <% } else { %>
+                    <video class="door-media" src="<%= item.url %>" controls></video>
+                <% } %>
+            <% } %>
+
+            <section class="door-box" aria-labelledby="question-title">
+                <h2 id="question-title">Dagens spørsmål</h2>
+                <p class="door-question"><%= door.question %></p>
+
+                <% if (error) { %>
+                    <p class="form-error" role="alert"><%= error %></p>
+                <% } %>
+
+                <% if (myAnswer) { %>
+                    <%# Already answered: show the answer instead of the form %>
+                    <p class="form-success" role="status">
+                        Svaret ditt er lagret: «<%= myAnswer.text %>»
+                    </p>
+                <% } else if (state !== 'open') { %>
+                    <p>Denne luken er stengt for svar.</p>
+                <% } else if (!currentUser) { %>
+                    <p><a href="/login">Logg inn</a> for å svare.</p>
+                <% } else { %>
+                    <form class="auth-form" action="/calendar/<%= door.day %>/answer" method="post">
+                        <div class="form-field">
+                            <label for="answer">Ditt svar</label>
+                            <input id="answer" name="answer" type="text" maxlength="500" required>
+                        </div>
+                        <button class="auth-button" type="submit">Send svar</button>
+                    </form>
+                <% } %>
+            </section>
+
+            <% if (state === 'past') { %>
+                <section class="door-box" aria-labelledby="winner-title">
+                    <h2 id="winner-title">Vinner</h2>
+                    <% if (winner) { %>
+                        <p class="door-winner">🎉 <%= winner.user.name %></p>
+                    <% } else { %>
+                        <p>Vinneren er ikke trukket ennå.</p>
+                    <% } %>
+                </section>
+            <% } %>
+        </article>
+    </main>
+    <%- include('partials/footer') %>
+</body>
+</html>
